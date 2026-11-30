@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { availabilityLabel, categoryLabel, formatMoney, seasonText, type Product } from "@/data/catalog";
+import { availabilityLabel, categoryLabel, formatMoney, isPoloDeal, POLO_PAIR, seasonText, type Product } from "@/data/catalog";
 
 function KitPhotos({ shots, alt }: { shots: string[]; alt: string }) {
   const [index, setIndex] = useState(0);
@@ -40,7 +40,10 @@ export function ProductCard({ product }: { product: Product }) {
       </p>
       <h3 className="mt-1 text-lg leading-snug">{product.name}</h3>
       <div className="mt-2 flex items-end justify-between gap-3">
-        <p className="text-sm tabular-nums">{formatMoney(product.price)}</p>
+        <p className="text-sm tabular-nums">
+          {formatMoney(product.price)}
+          {isPoloDeal(product.slug) ? <span className="ml-2 text-xs text-brass">2 for {formatMoney(POLO_PAIR)}</span> : null}
+        </p>
         <p className={`text-xs ${ready ? "text-brass" : "text-muted"}`}>{stockNote}</p>
       </div>
       <p className="sr-only">{availabilityLabel(product.availability)}. Open to choose a size and add to bag.</p>

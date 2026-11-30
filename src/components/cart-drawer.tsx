@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Minus, Plus, X } from "lucide-react";
-import { formatMoney, lineOffer, shirtPrice } from "@/data/catalog";
+import { formatMoney, lineOffer, poloDealSaving, shirtPrice } from "@/data/catalog";
 import { cartCount, useShop } from "@/lib/store";
 import { useHydrated } from "@/lib/use-hydrated";
 import { useCatalog } from "@/lib/catalog-context";
@@ -23,10 +23,12 @@ export function CartDrawer() {
     })
     .filter((row): row is NonNullable<typeof row> => row !== null);
 
-  const subtotal = detailed.reduce((sum, row) => {
+  const list = detailed.reduce((sum, row) => {
     const offer = lineOffer(row.line, row.product);
     return sum + shirtPrice(row.product, row.line.version ?? "player", row.line.size, offer) * row.line.qty;
   }, 0);
+  const saving = poloDealSaving(detailed.map((row) => ({ slug: row.product.slug, qty: row.line.qty })));
+  const subtotal = list - saving;
 
   return (
     <Dialog.Root open={hydrated && open} onOpenChange={setOpen}>
@@ -108,6 +110,12 @@ export function CartDrawer() {
             )}
           </div>
           <div className="border-t border-line px-5 py-4">
+            {saving > 0 ? (
+              <div className="mb-2 flex items-center justify-between text-sm text-brass">
+                <span>Two polos</span>
+                <span className="tabular-nums">−{formatMoney(saving)}</span>
+              </div>
+            ) : null}
             <div className="mb-3 flex items-center justify-between text-sm">
               <span className="text-muted">Subtotal</span>
               <span className="tabular-nums">{formatMoney(subtotal)}</span>

@@ -10,6 +10,7 @@ import {
   formatMoney,
   isBloemfontein,
   lineOffer,
+  poloDealSaving,
   shippingFee,
   shirtPrice,
   shopQuery,
@@ -80,10 +81,12 @@ function CheckoutPage() {
     })
     .filter((row) => row !== null);
 
-  const subtotal = detailed.reduce((sum, row) => {
+  const list = detailed.reduce((sum, row) => {
     const offer = lineOffer(row.line, row.product);
     return sum + shirtPrice(row.product, row.line.version ?? "player", row.line.size, offer) * row.line.qty;
   }, 0);
+  const saving = poloDealSaving(detailed.map((row) => ({ slug: row.product.slug, qty: row.line.qty })));
+  const subtotal = list - saving;
   const shipping = shippingFee(subtotal, form.delivery);
   const total = subtotal + shipping;
   const needsAddress = form.delivery !== "collection";
@@ -461,6 +464,12 @@ function CheckoutPage() {
           })}
         </ul>
         <dl className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
+          {saving > 0 ? (
+            <div className="flex justify-between text-brass">
+              <dt>Two polos</dt>
+              <dd className="tabular-nums">−{formatMoney(saving)}</dd>
+            </div>
+          ) : null}
           <div className="flex justify-between">
             <dt className="text-muted">Subtotal</dt>
             <dd className="tabular-nums">{formatMoney(subtotal)}</dd>

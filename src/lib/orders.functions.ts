@@ -7,6 +7,7 @@ import {
   isOffer,
   isShirtVersion,
   phoneKey,
+  poloDealSaving,
   shippingFee,
   normalizeSeason,
   type Delivery,
@@ -197,7 +198,8 @@ export const placeShopOrder = createServerFn({ method: "POST" })
       }
     }
 
-    const subtotal = priced.reduce((sum, line) => sum + line.price * line.qty, 0);
+    const list = priced.reduce((sum, line) => sum + line.price * line.qty, 0);
+    const subtotal = list - poloDealSaving(priced.map((line) => ({ slug: line.productId, qty: line.qty })));
     const shipping = shippingFee(subtotal, delivery);
     const total = subtotal + shipping;
     if (raw.quote === true) {

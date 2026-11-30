@@ -1,4 +1,4 @@
-import { COLLECTION_ADDRESS, COLLECTION_HOURS, deliveryName, formatMoney, SHOP_NAME, statusLabel } from "@/data/catalog";
+import { COLLECTION_ADDRESS, COLLECTION_HOURS, deliveryName, formatMoney, poloDealSaving, POLO_PAIR, SHOP_NAME, statusLabel } from "@/data/catalog";
 import { PRINT_BADGES } from "@/data/size-charts";
 import type { Customer, Order, OrderLine, PrintSpec } from "@/lib/store";
 
@@ -77,6 +77,7 @@ export function orderMessage(order: Pick<Order, "id" | "customer" | "lines" | "s
     })
     .join("\n\n");
   const custom = order.lines.some((line) => line.print?.on);
+  const saving = poloDealSaving(order.lines.map((line) => ({ slug: line.productId, qty: line.qty })));
   return [
     `${SHOP_NAME} order ${order.id}`,
     `Name: ${customer.name}`,
@@ -87,6 +88,7 @@ export function orderMessage(order: Pick<Order, "id" | "customer" | "lines" | "s
     "",
     items,
     "",
+    saving > 0 ? `Polo deal: two for ${formatMoney(POLO_PAIR)} (−${formatMoney(saving)})` : "",
     `Subtotal: ${formatMoney(order.subtotal)}`,
     `Delivery: ${order.shipping === 0 ? "Free" : formatMoney(order.shipping)}`,
     `Total: ${formatMoney(order.total)}`,

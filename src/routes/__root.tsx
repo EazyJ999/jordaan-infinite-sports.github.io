@@ -3,6 +3,7 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { CartDrawer } from "@/components/cart-drawer";
+import { PoloDeal } from "@/components/polo-deal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { CatalogProvider } from "@/lib/catalog-context";
@@ -62,6 +63,7 @@ function RootShell() {
               <SiteFooter />
             </div>
             <CartDrawer />
+            <PoloDeal />
           </CatalogProvider>
         </AuthProvider>
         <Scripts />

@@ -42,6 +42,18 @@ export type Kind = "jersey";
 export const JERSEY_PRICE = 800;
 export const RETRO_PRICE = 850;
 export const TRAINING_PRICE = 800;
+export const POLO_EACH = 900;
+export const POLO_PAIR = 1720;
+
+export function isPoloDeal(slug: string) {
+  return slug.startsWith("polo-barcelona-");
+}
+
+/** R80 off every two Barcelona polos. One polo stays R900. */
+export function poloDealSaving(lines: { slug: string; qty: number }[]) {
+  const qty = lines.reduce((sum, line) => sum + (isPoloDeal(line.slug) ? line.qty : 0), 0);
+  return Math.floor(qty / 2) * (POLO_EACH * 2 - POLO_PAIR);
+}
 export const F1_PRICE = 850;
 export const WIND_PRICE = 900;
 export const PUFFER_PRICE = 1100;
@@ -294,6 +306,15 @@ export const RED_BULL_SHOTS = [
   { src: "/catalog/redbull/label.jpg", alt: "Neck label on the Red Bull Racing jacket" },
 ];
 
+const BARCA_POLOS: { slug: string; name: string; blurb: string; shots: number }[] = [
+  { slug: "white", name: "Barcelona polo, white", blurb: "Barcelona. White. 2025. Short sleeve polo. Black and red chest band.", shots: 5 },
+  { slug: "yellow", name: "Barcelona polo, yellow", blurb: "Barcelona. Yellow. 2025. Short sleeve polo.", shots: 4 },
+  { slug: "home", name: "Barcelona polo, red and blue", blurb: "Barcelona. Red and blue. 2025. Short sleeve polo.", shots: 5 },
+  { slug: "red", name: "Barcelona polo, red", blurb: "Barcelona. Red. 2025. Short sleeve polo. White sleeves.", shots: 6 },
+  { slug: "blue", name: "Barcelona polo, blue", blurb: "Barcelona. Blue. 2025. Short sleeve polo.", shots: 5 },
+  { slug: "black", name: "Barcelona polo, black", blurb: "Barcelona. Black. 2025. Short sleeve polo. Yellow pinstripes.", shots: 5 },
+];
+
 export const products: Product[] = [
   {
     slug: RED_BULL_JACKET,
@@ -315,6 +336,27 @@ export const products: Product[] = [
     printable: false,
     season: "",
   },
+  ...BARCA_POLOS.map((polo) => ({
+    slug: `polo-barcelona-${polo.slug}`,
+    name: polo.name,
+    team: "Barcelona",
+    category: "polos" as const,
+    availability: "to_order" as const,
+    region: "international" as const,
+    kind: "jersey" as const,
+    price: POLO_EACH,
+    fanPrice: POLO_EACH,
+    boxPrice: POLO_PAIR,
+    boxFanPrice: null,
+    image: `/catalog/polos/barcelona/${polo.slug}-0.jpg`,
+    gallery: Array.from({ length: polo.shots - 1 }, (_, index) => `/catalog/polos/barcelona/${polo.slug}-${index + 1}.jpg`),
+    blurb: polo.blurb,
+    stock: 0,
+    sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
+    sizeChart: "training" as const,
+    printable: true,
+    season: "",
+  })),
   ...POLO_SEEDS.map((seed) => ({
     slug: `polo-${seed.slug}`,
     name: seed.name,

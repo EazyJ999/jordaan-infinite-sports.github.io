@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ProductCard } from "@/components/product-card";
 import { JacketReel } from "@/components/jacket-reel";
 import { SizeChartTable, SizeNote } from "@/components/size-chart";
-import { COLLECTION_ADDRESS, COLLECTION_HOURS, COURIER_FEE, RED_BULL_JACKET, categoryLabel, formatMoney, seasonText, shopQuery } from "@/data/catalog";
+import { COLLECTION_ADDRESS, COLLECTION_HOURS, COURIER_FEE, RED_BULL_JACKET, categoryLabel, formatMoney, isPoloDeal, POLO_PAIR, seasonText, shopQuery } from "@/data/catalog";
 import { NoReturnNotice } from "@/components/no-return";
 import { useShop } from "@/lib/store";
 import { useCatalog } from "@/lib/catalog-context";
@@ -105,6 +105,9 @@ function ProductPage() {
           <h1 className="text-5xl uppercase leading-none">{product.name}</h1>
           <p className="mt-3 text-muted">{product.blurb}</p>
           <p className="mt-4 font-display text-4xl tabular-nums">{formatMoney(product.price)}</p>
+          {isPoloDeal(product.slug) ? (
+            <p className="mt-2 text-sm text-brass">Two Barcelona polos for {formatMoney(POLO_PAIR)}.</p>
+          ) : null}
           <p className="mt-2 text-sm text-muted">
             {inStock
               ? product.stock > 4

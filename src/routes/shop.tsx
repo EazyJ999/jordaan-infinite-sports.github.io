@@ -61,7 +61,7 @@ function ShopPage() {
           : category?.id === "leagues"
             ? "Football leagues. Premier League, LaLiga, Serie A, Bundesliga, Ligue 1 and the rest."
             : category?.id === "polos"
-              ? "Football polo shirts."
+              ? "Football polo shirts. Barcelona polos are R900 each, or R1 720 for two."
             : category?.id === "local"
               ? "South African clubs and national teams, home and away."
               : category?.id === "international"
