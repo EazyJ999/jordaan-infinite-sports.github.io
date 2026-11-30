@@ -43,13 +43,13 @@ export const JERSEY_PRICE = 800;
 export const RETRO_PRICE = 850;
 export const TRAINING_PRICE = 800;
 export const POLO_EACH = 900;
-export const POLO_PAIR = 1720;
+export const POLO_PAIR = 1650;
 
 export function isPoloDeal(slug: string) {
   return slug.startsWith("polo-barcelona-");
 }
 
-/** R80 off every two Barcelona polos. One polo stays R900. */
+/** R150 off every two Barcelona polos. One polo stays R900. */
 export function poloDealSaving(lines: { slug: string; qty: number }[]) {
   const qty = lines.reduce((sum, line) => sum + (isPoloDeal(line.slug) ? line.qty : 0), 0);
   return Math.floor(qty / 2) * (POLO_EACH * 2 - POLO_PAIR);
