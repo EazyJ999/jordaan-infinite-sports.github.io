@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const FEATURES = ["Since 2013", "Authentic replicas", "Custom shirts", "WhatsApp orders", "International teams"];
+const FEATURES = ["Since 2013", "Authentic", "Custom shirts", "WhatsApp orders", "International teams"];
 const PIECES = 8;
 const SPEED = 3.05;
 

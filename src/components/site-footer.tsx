@@ -14,7 +14,7 @@ export function SiteFooter() {
         <div>
           <SocialLinks />
           <p className="mt-3 max-w-xs text-sm text-muted">
-            Jordaan Infinite Sports, in Bloemfontein since 2013. Authentic replicas, sent from here.
+            Jordaan Infinite Sports, in Bloemfontein since 2013. Authentic, sent from here.
           </p>
           <p className="mt-3 text-sm text-muted">
             Customised items cannot be refunded or returned. A 2–4 cm fit difference is normal.

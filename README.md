@@ -1,6 +1,6 @@
 # Jordaan Infinite Sports
 
-Shop for replica kits, polos and jackets. Orders go out on WhatsApp from Bloemfontein.
+Shop for authentic kits, polos and jackets. Orders go out on WhatsApp from Bloemfontein.
 
 ## Desk
 

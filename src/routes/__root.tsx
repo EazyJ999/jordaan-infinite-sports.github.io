@@ -20,7 +20,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Authentic replicas from Jordaan Infinite Sports in Bloemfontein. Football leagues, retro jerseys and jackets, tracksuits, Formula 1, NFL, MLB, rugby, boots and South African teams.",
+          "Authentic kit from Jordaan Infinite Sports in Bloemfontein. Football leagues, retro jerseys and jackets, tracksuits, Formula 1, NFL, MLB, rugby, boots and South African teams.",
       },
       { name: "theme-color", content: "#f3f0e8" },
     ],

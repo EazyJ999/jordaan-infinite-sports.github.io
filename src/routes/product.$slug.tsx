@@ -181,7 +181,7 @@ function ProductPage() {
             <div>
               <dt className="text-xs uppercase tracking-widest text-muted">Cloth</dt>
               <dd className="mt-1">
-                Authentic replicas. Match-weight polyester in the team colours.
+                Authentic. Match-weight polyester in the team colours.
               </dd>
             </div>
             <div>

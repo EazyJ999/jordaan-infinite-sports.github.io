@@ -30,7 +30,7 @@ function Home() {
           <p className="text-sm text-brass">Welcome to Jordaan Infinite Sports.</p>
           <h1 className="mt-3 font-display text-6xl uppercase leading-none sm:text-7xl">Shop quality</h1>
           <p className="mt-5 max-w-md text-muted">
-            Authentic replicas. Custom shirts. International teams — on hand or made for you.
+            Authentic. Custom shirts. International teams — on hand or made for you.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link to="/shop" search={shopQuery()} className="btn btn-primary">
