@@ -1,4 +1,5 @@
 import type { Sql } from "@/lib/db";
+import { WIND_PRODUCTS, WIND_SIZES } from "@/data/windbreakers";
 import { readDataFile, writeDataFile } from "@/lib/disk-store";
 
 const PATH = "catalog/shop.json";
@@ -59,7 +60,10 @@ async function readSnaps(): Promise<Snap[] | null> {
 export async function pullSharedCatalog(sql: Sql) {
   try {
     const rows = await readSnaps();
-    if (!rows) return;
+    if (!rows) {
+      await ensureWindbreakers(sql);
+      return;
+    }
     const keep = new Set<string>();
     for (const row of rows) {
       const price = Number(row.price);
@@ -125,6 +129,51 @@ export async function pullSharedCatalog(sql: Sql) {
   } catch {
     // A missing snapshot must not hide the rail.
   }
+  await ensureWindbreakers(sql);
+}
+
+const WIND_SIZE_LIST = WIND_SIZES.join(",");
+
+/** Jackets added from the shop photos. Skip a row the desk already saved. */
+async function ensureWindbreakers(sql: Sql) {
+  let changed = false;
+  for (const [index, product] of WIND_PRODUCTS.entries()) {
+    const found = await sql<{ slug: string }>`select slug from products where slug = ${product.slug}`;
+    if (found.length > 0) continue;
+    await sql`
+      insert into products (
+        slug, name, team, sport, category, availability, region, kind,
+        price, fan_price, box_price, box_fan_price, image, gallery, blurb,
+        stock, sizes, size_chart, printable, hidden, season, sort_order
+      )
+      values (
+        ${product.slug},
+        ${product.name},
+        ${product.team},
+        ${"football"},
+        ${"windbreaker"},
+        ${"to_order"},
+        ${"international"},
+        ${"jersey"},
+        ${product.price},
+        ${product.price},
+        ${null},
+        ${null},
+        ${product.image},
+        ${JSON.stringify(product.gallery)},
+        ${product.blurb},
+        ${0},
+        ${WIND_SIZE_LIST},
+        ${"windbreaker"},
+        ${false},
+        ${false},
+        ${""},
+        ${500 + index}
+      )
+    `;
+    changed = true;
+  }
+  if (changed) await pushSharedCatalog(sql);
 }
 
 /** Publish the rail so every shop server shows the same prices. */

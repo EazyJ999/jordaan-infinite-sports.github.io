@@ -2,6 +2,7 @@ import type { SizeChartId } from "@/data/size-charts";
 import { MLB_SEEDS } from "@/data/mlb";
 import { POLO_SEEDS } from "@/data/polos";
 import { RUGBY_SEEDS } from "@/data/rugby";
+import { WIND_PRODUCTS, WIND_SIZES } from "@/data/windbreakers";
 
 export type Category =
   | "new"
@@ -55,7 +56,8 @@ export function poloDealSaving(lines: { slug: string; qty: number }[]) {
   return Math.floor(qty / 2) * (POLO_EACH * 2 - POLO_PAIR);
 }
 export const F1_PRICE = 850;
-export const WIND_PRICE = 900;
+export const WIND_PRICE = 1180;
+export const RETRO_JACKET_PRICE = 900;
 export const PUFFER_PRICE = 1100;
 export const HOODIE_PRICE = 750;
 export const TRACKSUIT_PRICE = 1200;
@@ -74,7 +76,8 @@ export type Offer = "stock" | "single";
 export function listPrice(category: Category): number | null {
   if (category === "retro" || category === "clubs-retro" || category === "intl-retro") return RETRO_PRICE;
   if (category === "f1") return F1_PRICE;
-  if (category === "retro-jackets" || category === "windbreaker") return WIND_PRICE;
+  if (category === "retro-jackets") return RETRO_JACKET_PRICE;
+  if (category === "windbreaker") return WIND_PRICE;
   if (category === "puffer") return PUFFER_PRICE;
   if (category === "hoodies") return HOODIE_PRICE;
   if (category === "tracksuits" || category === "full-tracksuit") return TRACKSUIT_PRICE;
@@ -193,7 +196,7 @@ export const CATEGORIES: { id: Category; label: string; nav: string; short: stri
   },
   { id: "polos", label: "Polo Shirts", nav: "Polos", short: "POLO", images: ["/catalog/polos/shelf.jpg"] },
   { id: "long-sleeves", label: "Long Sleeves", nav: "Long sleeves", short: "LS", images: ["/categories/new.jpg"] },
-  { id: "windbreaker", label: "Double Sided Windbreaker", nav: "Windbreaker", short: "WIND", images: ["/categories/jackets.jpg"] },
+  { id: "windbreaker", label: "Windbreakers", nav: "Windbreaker", short: "WIND", images: ["/categories/jackets.jpg"] },
   { id: "hoodies", label: "Hoodies", nav: "Hoodies", short: "HOOD", images: ["/categories/tracksuits.jpg"] },
   { id: "tracksuits", label: "Tracksuits", nav: "Track", short: "TRK", images: ["/categories/tracksuits.jpg"] },
   { id: "full-tracksuit", label: "Full Track Suit", nav: "Full kit", short: "FULL", images: ["/categories/tracksuits.jpg"] },
@@ -417,6 +420,27 @@ export const products: Product[] = [
     sizeChart: "mlb" as const,
     printable: false,
     season: seed.season,
+  })),
+  ...WIND_PRODUCTS.map((seed) => ({
+    slug: seed.slug,
+    name: seed.name,
+    team: seed.team,
+    category: "windbreaker" as const,
+    availability: "to_order" as const,
+    region: "international" as const,
+    kind: "jersey" as const,
+    price: seed.price,
+    fanPrice: seed.price,
+    boxPrice: null,
+    boxFanPrice: null,
+    image: seed.image,
+    gallery: seed.gallery,
+    blurb: seed.blurb,
+    stock: 0,
+    sizes: WIND_SIZES,
+    sizeChart: "windbreaker" as const,
+    printable: false,
+    season: "",
   })),
 ];
 

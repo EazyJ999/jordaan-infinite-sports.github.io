@@ -42,7 +42,9 @@ export function garmentLabel(category: string, name: string) {
   const text = `${category} ${name}`.toLowerCase();
   if (/shorts/.test(text)) return "Shorts";
   if (category === "long-sleeves" || /long sleeve/.test(text)) return "Long sleeve";
-  if (category === "windbreaker" || /windbreaker/.test(text)) return "Double sided windbreaker";
+  if (category === "windbreaker" || /windbreaker/.test(text)) {
+    return /double sided/.test(text) ? "Double sided windbreaker" : "Windbreaker";
+  }
   if (category === "hoodies" || /hoodie/.test(text)) return "Hoodie";
   if (category === "puffer" || /puffer/.test(text)) return "Puffer jacket";
   if (category === "full-tracksuit" || category === "tracksuits" || /tracksuit|full kit|track suit/.test(text)) return "Full tracksuit";
