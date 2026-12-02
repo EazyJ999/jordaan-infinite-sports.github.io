@@ -1,3 +1,4 @@
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { WHATSAPP_NUMBER } from "@/lib/whatsapp-order";
 
 const SOCIALS = [
@@ -73,12 +74,5 @@ function SocialIcon({ id }: { id: (typeof SOCIALS)[number]["id"] }) {
       </svg>
     );
   }
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5">
-      <path
-        fill="currentColor"
-        d="M20.5 3.5A11 11 0 0 0 2.1 17.8L1 23l5.3-1.1A11 11 0 0 0 20.5 3.5zM12 20.3a8.3 8.3 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.3 8.3 0 1 1 12 20.3z"
-      />
-    </svg>
-  );
+  return <WhatsAppIcon className="h-5 w-5" />;
 }
